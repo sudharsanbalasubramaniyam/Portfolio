@@ -1,0 +1,910 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudharsan B | Portfolio</title>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --navy: #0b1f3a;
+    --blue: #164e8a;
+    --white: #ffffff;
+    --light: #f5f7fb;
+    --text: #52647a;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: #172b4d;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+header {
+    background: var(--navy);
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+.menu-btn {
+    display: none;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HOME */
+.hero {
+    min-height: 85vh;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 45px;
+    padding: 80px 10%;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 750px;
+}
+
+.tag {
+    color: #93c5fd;
+    letter-spacing: 3px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    color: #60a5fa;
+}
+
+.hero h2 {
+    font-size: 24px;
+    color: #dbeafe;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    color: #d0dbea;
+    font-size: 16px;
+    max-width: 650px;
+}
+
+/* PROFILE PHOTO */
+.hero-photo {
+    flex: 0 0 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    margin: 25px 10px 0 0;
+    background: white;
+    color: var(--navy);
+    border: 2px solid white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #dbeafe;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+}
+
+/* COMMON SECTIONS */
+section {
+    padding: 80px 10%;
+    scroll-margin-top: 60px;
+}
+
+.section-title {
+    font-size: 32px;
+    color: var(--navy);
+    margin-bottom: 30px;
+}
+
+.section-title span {
+    color: var(--blue);
+}
+
+.section-text {
+    color: var(--text);
+    max-width: 800px;
+    font-size: 16px;
+}
+
+/* ABOUT */
+.about-section {
+    background: white;
+}
+
+.info-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.info-card {
+    background: var(--light);
+    padding: 22px;
+    border-radius: 8px;
+    border-left: 4px solid var(--blue);
+}
+
+.info-card h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    color: var(--text);
+}
+
+/* SKILLS */
+.skills-section {
+    background: var(--light);
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill {
+    padding: 12px 22px;
+    background: white;
+    color: var(--navy);
+    border: 1px solid #d4deeb;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    background: var(--navy);
+    color: white;
+}
+
+/* EXPERIENCE */
+.experience-section {
+    background: white;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 9px;
+    border: 1px solid #dce4ef;
+    box-shadow: 0 4px 15px rgba(11,31,58,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+}
+
+.card h3 {
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--text);
+    font-size: 15px;
+}
+
+/* PROJECT */
+.project-section {
+    background: var(--light);
+}
+
+.project-box {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    border-left: 5px solid var(--navy);
+    box-shadow: 0 4px 15px rgba(11,31,58,0.05);
+}
+
+.project-box h3 {
+    font-size: 23px;
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+.project-box p,
+.project-box li {
+    color: var(--text);
+}
+
+.project-box ul {
+    padding-left: 22px;
+    margin-top: 10px;
+}
+
+.project-box strong {
+    display: block;
+    margin-top: 18px;
+    color: var(--navy);
+}
+
+.status {
+    display: inline-block;
+    background: #e3efff;
+    color: var(--blue);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+/* CERTIFICATIONS */
+.certification-section {
+    background: white;
+}
+
+.certificate {
+    background: var(--light);
+    padding: 20px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--blue);
+    border-radius: 6px;
+}
+
+.certificate h3 {
+    color: var(--navy);
+    font-size: 17px;
+}
+
+/* RESUME */
+.resume-section {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+}
+
+.resume-section h2 {
+    color: white;
+}
+
+.resume-section p {
+    color: #d0dbea;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* CONTACT */
+.contact-section {
+    background: var(--light);
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.social-links a {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--navy);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* SOCIAL ICONS */
+.social-links a i {
+    margin-right: 9px;
+    font-size: 18px;
+    vertical-align: middle;
+}
+
+.social-links a:hover {
+    background: var(--blue);
+    transform: translateY(-3px);
+}
+
+/* CONTACT FORM */
+.contact-form-section {
+    background: white;
+}
+
+.contact-form {
+    max-width: 650px;
+    margin-top: 30px;
+    padding: 30px;
+    background: var(--light);
+    border: 1px solid #dce4ef;
+    border-radius: 10px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--navy);
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: Arial;
+    outline: none;
+    background: white;
+    color: var(--navy);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--blue);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.submit-btn {
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: var(--blue);
+}
+
+/* FOOTER */
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer p {
+    color: #d0dbea;
+}
+
+/* MOBILE DESIGN */
+@media(max-width: 850px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        flex-direction: column;
+        padding: 22px;
+        gap: 18px;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    section {
+        padding: 60px 7%;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 65px 7%;
+        min-height: 75vh;
+        gap: 30px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    .hero-photo {
+        flex: 0 0 auto;
+    }
+
+    .profile-img {
+        width: 210px;
+        height: 210px;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+
+    <div class="logo">SB<span></span></div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#skills" onclick="closeMenu()">Skills</a>
+        <a href="#experience" onclick="closeMenu()">Experience</a>
+        <a href="#projects" onclick="closeMenu()">Projects</a>
+        <a href="#certifications" onclick="closeMenu()">Certifications</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HOME SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="tag">WELCOME TO MY PORTFOLIO</span>
+
+        <h1>
+            Hi, I'm <span>Sudharsan B</span>
+        </h1>
+
+        <h2>Computer Science Engineering Student</h2>
+
+        <p>
+            I am a third-year Computer Science Engineering
+            student at Nandha Engineering College.
+
+            I am passionate about technology, software
+            development and learning new skills.
+            I enjoy exploring ideas and building practical
+            solutions through projects.
+        </p>
+
+        <a href="#projects" class="btn">
+            View My Projects
+        </a>
+
+        <a href="resume.zip" download class="btn btn-outline">
+            Download Resume ↓
+        </a>
+
+    </div>
+
+    <!-- YOUR PROFILE PHOTO -->
+    <div class="hero-photo">
+        <img src="image.png"
+             alt="Sudharsan B. Profile Photo"
+             class="profile-img">
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <p class="section-text">
+        I am Sudharsan B., a third-year Computer Science
+        and Engineering student at Nandha Engineering College.
+
+        I have basic knowledge of programming languages
+        and web technologies. I am interested in software
+        development, problem-solving and emerging technologies.
+
+        I believe in continuous learning and improving my
+        technical skills through practical experience.
+
+        My goal is to begin my career in the IT industry
+        and grow as a skilled software professional.
+    </p>
+
+    <div class="info-container">
+
+        <div class="info-card">
+            <h3>Education</h3>
+            <p>B.E. Computer Science and Engineering</p>
+            <p>Nandha Engineering College</p>
+            <p>Currently in 3rd Year</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Academic Details</h3>
+            <p>CGPA: 8.0</p>
+            <p>Engineering Student</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Career Interest</h3>
+            <p>Software Development</p>
+            <p>IT Industry</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS SECTION -->
+<section class="skills-section" id="skills">
+
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <p class="section-text">
+        My technical knowledge and areas of interest.
+    </p>
+
+    <br>
+
+    <h3 style="color:#0b1f3a; margin-bottom:15px;">
+        Technical Skills
+    </h3>
+
+    <div class="skills">
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">Bootstrap</span>
+        <span class="skill">JavaScript</span>
+    </div>
+
+    <br><br>
+
+    <h3 style="color:#0b1f3a; margin-bottom:15px;">
+        Areas of Interest
+    </h3>
+
+    <div class="skills">
+        <span class="skill">Software Development</span>
+        <span class="skill">Web Development</span>
+        <span class="skill">AI / ML</span>
+        <span class="skill">Internet of Things</span>
+    </div>
+
+</section>
+
+<!-- EXPERIENCE SECTION -->
+<section class="experience-section" id="experience">
+
+    <h2 class="section-title">My <span>Experience</span></h2>
+
+    <div class="card">
+
+        <h3>Professional Experience</h3>
+
+        <p>
+During my internship at "App Innovation Technology Pvt. Ltd", I gained basic knowledge of web development technologies, including HTML, CSS, Bootstrap, and JavaScript. The company focuses on software solutions and web and mobile application development.
+
+The concepts were explained in a simple and easy-to-understand way. I learned the fundamentals of website design, page structuring, styling, and basic interactivity. This internship helped me improve my technical knowledge, develop practical skills, and understand the basics of the software development industry.
+
+It was a valuable learning experience that improved my confidence and motivated me to explore more in web development.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- PROJECT SECTION -->
+<section class="project-section" id="projects">
+
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="project-box">
+
+        <span class="status">Academic Project</span>
+
+        <h3>
+            AI and IoT Based Accident Detection
+            and Emergency Alert System
+        </h3>
+
+        <p>
+            This project aims to detect road accidents
+            automatically using Artificial Intelligence
+            and Internet of Things technology.
+
+            The system focuses on real-time accident
+            monitoring, location tracking and sending
+            emergency alerts to help reduce delays
+            in medical assistance.
+        </p>
+
+        <strong>Technologies Used:</strong>
+
+        <p>
+            Artificial Intelligence, Machine Learning,
+            IoT, ESP32 / Raspberry Pi, GPS and Sensors.
+        </p>
+
+        <strong>Key Features:</strong>
+
+        <ul>
+            <li>Automatic accident detection</li>
+            <li>Real-time accident monitoring</li>
+            <li>GPS-based location tracking</li>
+            <li>Emergency alert notifications</li>
+            <li>Communication with emergency contacts</li>
+        </ul>
+
+        <strong>Project Objective:</strong>
+
+        <p>
+            To improve road safety by detecting accidents
+            automatically and sending emergency alerts
+            with location details.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certification-section" id="certifications">
+
+    <h2 class="section-title">
+        My <span>Certifications</span>
+    </h2>
+
+    <div class="certificate">
+        <h3>MongoDB Schema Design Optimization Skill Badge</h3>
+    </div>
+
+    <div class="certificate">
+        <h3>Developing Soft Skills and Personality – NPTEL (Elite)</h3>
+    </div>
+
+</section>
+
+<!-- RESUME SECTION -->
+<section class="resume-section" id="resume">
+
+    <h2 class="section-title">My Resume</h2>
+
+    <p>
+        Interested in knowing more about my education,
+        skills and projects? Download my resume.
+    </p>
+
+    <a href="resume.zip" download class="btn">
+        Download My Resume ↓
+    </a>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+
+    <h2 class="section-title">
+        Let's <span>Connect</span>
+    </h2>
+
+    <p class="section-text">
+        Thank you for visiting my portfolio.
+
+        Feel free to contact me for professional
+        opportunities, internships and collaborations.
+    </p>
+
+    <div class="social-links">
+
+        <a href="mailto:YOUR_EMAIL@gmail.com">
+            <i class="fa-solid fa-envelope"></i> Email
+        </a>
+
+        <a href="https://github.com/YOUR_USERNAME"
+           target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github"></i> GitHub
+        </a>
+
+        <a href="https://leetcode.com/u/YOUR_USERNAME/"
+           target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-code"></i> LeetCode
+        </a>
+
+        <a href="https://www.linkedin.com/in/YOUR_USERNAME/"
+           target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+        </a>
+
+    </div>
+
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact-form-section" id="contact-form">
+
+    <h2 class="section-title">
+        Contact <span>Me</span>
+    </h2>
+
+    <p class="section-text">
+        Have an opportunity or a question?
+        Fill out the form below. I would love to hear from you!
+    </p>
+
+    <form class="contact-form"
+          action="https://formsubmit.co/YOUR_EMAIL@gmail.com"
+          method="POST">
+
+        <input type="hidden" name="_subject"
+               value="New Portfolio Message">
+
+        <input type="hidden" name="_captcha"
+               value="true">
+
+        <input type="hidden" name="_template"
+               value="table">
+
+        <div class="form-group">
+            <label>Your Name</label>
+            <input type="text"
+                   name="name"
+                   placeholder="Enter your name"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel"
+                   name="phone"
+                   placeholder="Enter your phone number">
+        </div>
+
+        <div class="form-group">
+            <label>Subject</label>
+            <input type="text"
+                   name="subject"
+                   placeholder="Enter subject"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Your Message</label>
+            <textarea name="message"
+                      rows="5"
+                      placeholder="Write your message here..."
+                      required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Send Message →
+        </button>
+
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Sudharsan B. All Rights Reserved.</p>
+    <p>Designed and Developed by Sudharsan B.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+function toggleMenu() {
+    document.getElementById("navbar")
+    .classList.toggle("show");
+}
+
+function closeMenu() {
+    document.getElementById("navbar")
+    .classList.remove("show");
+}
+
+</script>
+
+</body>
+</html>
